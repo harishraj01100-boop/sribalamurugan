@@ -1,0 +1,73 @@
+:root {
+  --forest-green: #10291F;
+  --cream: #F4F0E5;
+  --warm-brown: #B78A60;
+  --soft-beige: #D5B99A;
+  --light-cream: #E9E1D3;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: var(--cream); }
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  padding: 12px 6%;
+  background: var(--forest-green);
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+}
+.nav-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.logo { display: inline-flex; align-items: center; flex-shrink: 0; }
+.logo img { display: block; width: 190px; max-height: 70px; object-fit: contain; }
+.nav-menu { display: flex; align-items: center; gap: 28px; }
+.nav-menu a {
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+.nav-menu a:hover, .nav-menu a:focus-visible { color: var(--soft-beige); }
+.nav-menu .contact-btn {
+  padding: 12px 21px;
+  border-radius: 5px;
+  background: var(--warm-brown);
+  color: var(--forest-green);
+  font-weight: 700;
+}
+.nav-menu .contact-btn:hover, .nav-menu .contact-btn:focus-visible {
+  background: var(--soft-beige);
+  color: var(--forest-green);
+}
+.menu-toggle { display: none; padding: 8px; border: 0; background: transparent; cursor: pointer; }
+.menu-toggle span { display: block; width: 27px; height: 3px; margin: 5px 0; border-radius: 3px; background: var(--cream); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--soft-beige); outline-offset: 4px; }
+
+@media (max-width: 900px) {
+  .logo img { width: 160px; }
+  .menu-toggle { display: block; }
+  .nav-menu {
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 6% 22px;
+    background: var(--forest-green);
+  }
+  .nav-menu.active { display: flex; }
+  .nav-menu a { padding: 14px 0; border-bottom: 1px solid rgba(244, 240, 229, 0.14); }
+  .nav-menu .contact-btn { margin-top: 12px; padding: 13px 18px; border-bottom: 0; text-align: center; }
+}
+@media (max-width: 380px) { .logo img { width: 135px; } }
