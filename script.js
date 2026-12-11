@@ -1,29 +1,48 @@
-// Mobile navigation menu
+
+// MOBILE NAVIGATION
+
 const menuToggle = document.getElementById("menuToggle");
-const navMenu = document.getElementById("navMenu");
+const navLinks = document.getElementById("navLinks");
 
-if (menuToggle && navMenu) {
-  menuToggle.addEventListener("click", () => {
-    const isOpen = navMenu.classList.toggle("active");
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-    menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
-  });
+menuToggle.addEventListener("click", () => {
 
-  // Close the mobile menu after selecting a navigation link.
-  navMenu.querySelectorAll("a").forEach((link) => {
+    navLinks.classList.toggle("active");
+
+    const isOpen = navLinks.classList.contains("active");
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+
+});
+
+
+// CLOSE MENU AFTER CLICKING A LINK
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
     link.addEventListener("click", () => {
-      navMenu.classList.remove("active");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Open navigation menu");
-    });
-  });
 
-  // Reset the mobile menu when returning to desktop width.
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 900) {
-      navMenu.classList.remove("active");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Open navigation menu");
-    }
-  });
-}
+        navLinks.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+
+    });
+
+});
+
+
+// ENQUIRY FORM
+
+const enquiryForm = document.getElementById("enquiryForm");
+const formMessage = document.getElementById("formMessage");
+
+enquiryForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    formMessage.textContent =
+        "Your form is ready. Connect an email or form service to receive enquiries.";
+
+    formMessage.style.color = "#9E6944";
+
+});
