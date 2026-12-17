@@ -112,8 +112,14 @@ h1, h2, h3 {
     transition: 0.3s;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active {
     color: var(--brown);
+}
+
+.nav-links a.active {
+    border-bottom: 2px solid var(--brown);
+    padding-bottom: 4px;
 }
 
 .nav-links .order-btn {
@@ -123,9 +129,12 @@ h1, h2, h3 {
     border-radius: 5px;
 }
 
-.nav-links .order-btn:hover {
+.nav-links .order-btn:hover,
+.nav-links .order-btn.active {
     background: var(--dark);
     color: white;
+    border-bottom: none;
+    padding: 12px 24px;
 }
 
 .menu-toggle {
@@ -652,11 +661,110 @@ h1, h2, h3 {
     margin-top: 20px;
 }
 
+.footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin: 14px 0 18px;
+}
+
+.footer-nav a {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* SUBPAGE BANNER & BREADCRUMB */
+
+.page-banner {
+    background:
+        linear-gradient(90deg, rgba(53, 37, 29, 0.9), rgba(53, 37, 29, 0.72)),
+        url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85");
+    background-size: cover;
+    background-position: center;
+    color: var(--white);
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.page-banner .breadcrumb {
+    font-size: 13px;
+    color: var(--cream);
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+.page-banner .breadcrumb a {
+    color: var(--cream);
+    text-decoration: none;
+}
+
+.page-banner .breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.page-banner h1 {
+    font-size: clamp(30px, 4vw, 44px);
+    margin-bottom: 14px;
+}
+
+.page-banner p {
+    max-width: 720px;
+    margin: 0 auto;
+    color: #F5EEE6;
+    font-size: 16px;
+}
+
+
+/* HOME OVERVIEW & CAPABILITIES GRIDS */
+
+.overview-section {
+    background: var(--light);
+}
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.overview-card {
+    background: var(--white);
+    border: 1px solid #E6DDD2;
+    border-radius: 8px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 18px rgba(53, 37, 29, 0.04);
+}
+
+.overview-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: var(--dark);
+}
+
+.overview-card p {
+    font-size: 14px;
+    color: #6B625B;
+    margin-bottom: 18px;
+}
+
+.contact-page-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
 
 /* MOBILE RESPONSIVE */
 
 @media (max-width: 1024px) {
-    .products-grid {
+    .products-grid,
+    .overview-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
@@ -669,7 +777,8 @@ h1, h2, h3 {
     }
 
     .about,
-    .contact-section {
+    .contact-section,
+    .contact-page-grid {
         grid-template-columns: 1fr;
     }
 
@@ -732,7 +841,8 @@ h1, h2, h3 {
     }
 
     .highlights-grid,
-    .products-grid {
+    .products-grid,
+    .overview-grid {
         grid-template-columns: 1fr;
     }
 
@@ -744,4 +854,30 @@ h1, h2, h3 {
     .contact-image img {
         height: 280px;
     }
+}
+.whatsapp-float {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: auto;
+    height: auto;
+    background: transparent;
+    color: #25D366; /* Green WhatsApp icon color (change to #ffffff if you want it white) */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: none;
+    z-index: 1000;
+    text-decoration: none;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.whatsapp-float svg {
+    width: 48px;
+    height: 48px;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
 }

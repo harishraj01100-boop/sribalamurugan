@@ -27,19 +27,49 @@ if (menuToggle && navLinks) {
 const tabButtons = document.querySelectorAll(".tab-btn");
 const productCards = document.querySelectorAll(".product-card");
 
+function applyProductFilter(filter) {
+    tabButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === filter);
+    });
+
+    productCards.forEach((card) => {
+        const matches = filter === "all" || card.dataset.category === filter;
+        card.classList.toggle("is-hidden", !matches);
+    });
+}
+
 tabButtons.forEach((button) => {
     button.addEventListener("click", () => {
-        const filter = button.dataset.filter;
-
-        tabButtons.forEach((btn) => btn.classList.remove("active"));
-        button.classList.add("active");
-
-        productCards.forEach((card) => {
-            const matches = filter === "all" || card.dataset.category === filter;
-            card.classList.toggle("is-hidden", !matches);
-        });
+        applyProductFilter(button.dataset.filter);
     });
 });
+
+// Pre-select product category filter or enquiry category from URL query string
+const urlParams = new URLSearchParams(window.location.search);
+const categoryParam = urlParams.get("category");
+
+if (categoryParam && tabButtons.length > 0) {
+    const hasFilter = Array.from(tabButtons).some((btn) => btn.dataset.filter === categoryParam);
+    if (hasFilter) {
+        applyProductFilter(categoryParam);
+    }
+}
+
+const furnitureSelect = document.querySelector('#enquiryForm select[name="furniture"]');
+if (categoryParam && furnitureSelect) {
+    const categoryOptionMap = {
+        chairs: "Chairs (Boss, Executive, Ergonomic, Visitors, Waiting Hall)",
+        office: "Office Furniture (Workstations, Tables, Partitions)",
+        storage: "Industrial Furniture & Storage",
+        racks: "Racks & Display Systems",
+        hospital: "Hospital Furniture",
+        institution: "Institution & Education Care Furniture"
+    };
+    const targetValue = categoryOptionMap[categoryParam];
+    if (targetValue) {
+        furnitureSelect.value = targetValue;
+    }
+}
 
 
 // ENQUIRY FORM (AJAX to FormSubmit)
