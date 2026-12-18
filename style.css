@@ -1088,27 +1088,26 @@ h1, h2, h3 {
     position: fixed;
     right: 22px;
     bottom: 22px;
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    background: var(--forest);
-    color: var(--white);
-    border: 1.5px solid rgba(232, 216, 195, 0.45);
+    width: auto;
+    height: auto;
+    background: transparent;
+    color: #25D366;
+    border: none;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.30);
+    box-shadow: none;
     z-index: 1000;
     text-decoration: none;
-    transition: transform 0.2s ease, background 0.2s ease;
+    transition: transform 0.2s ease, filter 0.2s ease;
 }
 
 .whatsapp-float svg {
-    width: 28px;
-    height: 28px;
+    width: 48px;
+    height: 48px;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
 }
 
 .whatsapp-float:hover {
-    background: var(--walnut);
-    transform: scale(1.08);
+    transform: scale(1.1);
 }
