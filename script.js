@@ -90,7 +90,7 @@ if (enquiryForm && formMessage) {
         data.append("_subject", `Furniture Enquiry - ${furniture}`);
         data.append("_captcha", "false");
 
-        formMessage.style.color = "#35251D";
+        formMessage.style.color = "#5A3825";
         formMessage.textContent = "Sending your enquiry...";
         if (submitBtn) {
             submitBtn.disabled = true;
@@ -107,7 +107,7 @@ if (enquiryForm && formMessage) {
             });
 
             if (response.ok) {
-                formMessage.style.color = "#2E6F40";
+                formMessage.style.color = "#2F4F3E";
                 formMessage.textContent = `Thank you, ${name}! Your ${furniture} enquiry has been sent. We will contact you shortly.`;
                 enquiryForm.reset();
             } else {
